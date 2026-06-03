@@ -1,0 +1,18 @@
+[Unit]
+Description=All-Sky Pi Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/allsky-capture-service
+EnvironmentFile=/home/pi/allsky-capture-service/.env
+ExecStart=/home/pi/.bun/bin/bun run index.ts
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

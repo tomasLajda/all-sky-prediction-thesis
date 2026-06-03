@@ -1,0 +1,51 @@
+# Conda environment for the SEA-RAFT optical flow baseline (analysis/optical_flow_baseline.py).
+#
+# Create: conda env create -f analysis/environment-sea-raft.yml
+# Activate: conda activate allsky-sea-raft
+#
+# The SEA-RAFT repo must be cloned before running the baseline:
+#   git clone https://github.com/princeton-vl/SEA-RAFT analysis/sea-raft
+#
+# Run:
+#   python analysis/optical_flow_baseline.py --test-csv prediction/data/test.csv
+#
+# Author: Tomas Lajda - xlajdat00.
+
+name: allsky-sea-raft
+
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10.12
+  # Linux x86 with CUDA GPU:
+  - pytorch>=2.2
+  - torchvision
+  - torchaudio
+  - pytorch-cuda=12.1
+  # CPU-only:
+  # - cpuonly
+  - pip
+  - pip:
+    # Data
+    - "numpy"
+    - "pandas"
+    - "scipy"
+    - "scikit-image>=0.21"
+    - "h5py"
+    - "pydantic>=2.0"
+
+    # Image processing
+    - "opencv-python>=4.9"
+
+    # SEA-RAFT specific
+    - "einops"
+    - "huggingface-hub"
+    - "safetensors"
+
+    # Utilities
+    - "tqdm"
+    - "matplotlib"
+    - "tensorboard"

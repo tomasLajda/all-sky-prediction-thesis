@@ -1,0 +1,21 @@
+# Dataset profile for the PVAMM station (Oldenburg, Germany).
+# All paths are relative to prediction/ (PROJECT_ROOT).
+# Author: Tomas Lajda - xlajdat00
+
+name: PVAMM
+
+raw_dataset_dir: data/dataset/PVAMM
+processed_dataset_dir: data/processed_dataset/PVAMM
+manifests_dir: data/manifests/PVAMM
+
+meteo_csv: data/meteo_data/PVAMM_processed.csv
+colors_yaml: data/metadata/PVAMM_colors.yaml
+station_yaml: data/metadata/PVAMM_station.yaml
+mask: data/masks/PVAMM_mask.png
+split_yaml: data/metadata/PVAMM_test_val_days.yaml
+
+north_offset: 180
+mirror: true
+flip: false
+crop_bottom_part: true
+skip_clear_sky: true

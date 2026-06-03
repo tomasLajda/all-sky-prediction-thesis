@@ -1,0 +1,44 @@
+# Conda environment for analysis notebooks (analysis/).
+#
+# Create: conda env create -f analysis/environment.yml
+# Activate: conda activate allsky-analysis
+# Run: jupyter lab
+#
+# Author: Tomas Lajda - xlajdat00.
+
+name: allsky-analysis
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10.12
+  - pip
+  - pip:
+    # TensorFlow
+    # Linux x86:
+    - "tensorflow>=2.16,<3.0"
+    - "tensorboard>=2.16,<3.0"
+    # Apple
+    # - tensorflow-macos>=2.16,<3.0
+    # - tensorboard>=2.16,<3.0
+
+    # Data
+    - "numpy>=1.26,<2.0"
+    - "pandas>=2.1"
+    - "scipy>=1.12"
+    - "scikit-image>=0.23"
+    - "pydantic>=2.0"
+
+    # Image processing
+    - "opencv-python-headless>=4.9"
+    - "pillow>=10.0"
+
+    # Visualisation and notebooks
+    - "matplotlib>=3.8"
+    - "seaborn>=0.13"
+    - "jupyterlab>=4.0"
+
+    # TensorBoard event parsing
+    - "tensorboard>=2.16,<3.0"

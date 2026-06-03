@@ -1,0 +1,21 @@
+# Dataset profile for the FIT station (Brno, Czech Republic).
+# All paths are relative to prediction/ (PROJECT_ROOT).
+# Author: Tomas Lajda - xlajdat00
+
+name: FIT
+
+raw_dataset_dir: data/dataset/FIT
+processed_dataset_dir: data/processed_dataset/FIT
+manifests_dir: data/manifests/FIT
+
+meteo_csv: data/meteo_data/FIT.csv
+colors_yaml: data/metadata/PVAMM_colors.yaml
+station_yaml: data/metadata/FIT_station.yaml
+mask: data/masks/FIT_mask.png
+split_yaml: null
+
+north_offset: -60
+mirror: true
+flip: false
+crop_bottom_part: true
+skip_clear_sky: false

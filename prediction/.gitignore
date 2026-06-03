@@ -1,0 +1,9 @@
+# .gitignore content
+env/
+__pycache__/
+.DS_Store
+.ipynb_checkpoints
+data/dataset/
+data/processed_dataset/
+ideas.md
+!data/masks/*.png

@@ -1,0 +1,17 @@
+[Unit]
+Description=All-Sky Pi System Monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/allsky-log-service
+ExecStart=/home/pi/miniforge3/bin/python3 /home/pi/allsky-log-service/monitor.py --host 147.229.176.19 --port 6767 --interval 30
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

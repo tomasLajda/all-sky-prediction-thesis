@@ -1,0 +1,14 @@
+# Author: Tomas Lajda - xlajdat00.
+# ASI-Core Camera Definition
+# Descriptive name uniquely that identifies this camera in a fixed point in time.
+camera_name: FIT_station
+# Timestamp from which on the given set of parameters becomes valid for the camera. This may be later than the physical installation due to changes of the camera orientation, configuration etc.
+mounted: !!timestamp "2022-04-23T12:00:00+00:00"
+# Timestamp from which on the given set of parameters becomes invalid for the camera due to dismantling, disturbances etc.
+demounted: !!timestamp "2100-01-01T00:00:00+00:00"
+# Latitude of the camera position in [deg], northing positive
+latitude: 49.2266
+# Longitude of the camera position in [deg], easting positive
+longitude: 16.5968
+# Timezone - Prague, Czech Republic (FIT BUT) 
+timezone: "GMT+2"

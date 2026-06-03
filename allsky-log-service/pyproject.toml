@@ -1,0 +1,21 @@
+[tool.ruff]
+line-length = 140
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle
+    "F",    # Pyflakes
+    "UP",   # pyupgrade
+    "I",    # isort
+    "FA",   # flake8-future-annotations
+    "TC",   # flake8-type-checking
+    "PTH",  # Pathlib
+    "RUF",  # Ruff
+]
+ignore = []
+fixable = ["ALL"]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"

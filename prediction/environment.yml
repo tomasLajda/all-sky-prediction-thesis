@@ -1,0 +1,54 @@
+# Conda environment for training, evaluation and inference (prediction/).
+#
+# Create: conda env create -f prediction/environment.yml
+# Activate: conda activate allsky
+# Train: python prediction/src/train.py --gpu 0
+# Evaluate: python prediction/src/evaluate.py
+#
+# Author: Tomas Lajda - xlajdat00.
+
+name: allsky
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.10.12
+  - pip
+  - pip:
+    # TensorFlow - uncomment the block that matches your device:
+
+    # Linux x86_64
+    - "tensorflow>=2.16,<3.0"
+    - "tensorboard>=2.16,<3.0"
+
+    # Apple Silicon
+    # - tensorflow-macos>=2.16,<3.0
+    # - tensorflow-metal 
+    # - tensorboard>=2.16,<3.0
+
+    # Data
+    - "numpy>=1.26,<2.0"
+    - "pandas>=2.1"
+    - "scikit-learn>=1.4"
+    - "xarray>=2024.1"
+
+    # Image processing
+    - "opencv-python-headless>=4.9"
+    - "pillow>=10.0"
+
+    # Solar position
+    - "pysolar>=0.11"
+
+    # Utilities
+    - "pyyaml>=6.0"
+    - "tqdm>=4.66"
+    - "psutil>=5.9"
+
+    # Typed config and data models
+    - "pydantic>=2.0"
+
+    # Dashboard
+    - "streamlit>=1.35"
+    - "streamlit-autorefresh>=1.0"

@@ -1,0 +1,25 @@
+[Unit]
+Description=All-Sky Streamlit Dashboard
+After=network-online.target allsky-daemon.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/prediction
+
+ExecStart=/home/pi/miniforge3/bin/conda run --no-capture-output -n allsky streamlit run src/app.py \
+    --server.port 8501 \
+    --server.headless true \
+    --server.address 0.0.0.0 \
+    -- \
+    --pred-db /home/pi/prediction/predictions.db \
+    --window 120
+
+Restart=always
+RestartSec=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

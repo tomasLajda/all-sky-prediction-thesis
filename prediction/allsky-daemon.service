@@ -1,0 +1,30 @@
+[Unit]
+Description=All-Sky Inference Daemon
+After=network-online.target allsky.service
+Wants=network-online.target
+
+# Wait for allsky-capture-service to start writing weather_data.db before polling.
+BindsTo=allsky.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/prediction
+
+# --dataset selects the preprocessor, colors yaml, and station yaml from data/datasets/<name>.yaml.
+ExecStart=/home/pi/miniforge3/bin/conda run --no-capture-output -n allsky python src/inference_daemon.py \
+    --dataset       FIT \
+    --photo-dir     /home/pi/allsky-photos \
+    --weather-db    /home/pi/allsky-capture-service/weather_data.db \
+    --model         /home/pi/prediction/checkpoints/seq2seq_p6_v2.tflite \
+    --scaler        /home/pi/prediction/checkpoints/meteo_scaler.pkl \
+    --pred-db       /home/pi/prediction/predictions.db \
+    --poll-interval 10
+
+Restart=always
+RestartSec=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

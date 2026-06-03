@@ -1,0 +1,12 @@
+# Metadata file specifying the mean and standard deviation of the BGR color channels in the PVAMM dataset.
+# These statistics are used for normalizing the input images during training and inference.
+# Author: Tomas Lajda - xlajdat00.
+
+mean:
+  B: 45.530475791246204
+  G: 48.85170275728352
+  R: 56.14992943900008
+std:
+  B: 32.01345023727185
+  G: 36.90763727078465
+  R: 43.15937698061285

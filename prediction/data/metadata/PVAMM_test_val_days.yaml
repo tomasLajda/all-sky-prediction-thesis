@@ -1,0 +1,30 @@
+# Metadata file specifying the days used for validation and testing of the PVAMM dataset.
+# The days are selected to cover a wide range of conditions (clear, cloudy, rainy) and different times of the year.
+# Author: Tomas Lajda - xlajdat00.
+
+val:
+  2022-04-25
+  2022-04-24
+  2022-05-31
+  2022-05-27
+  2022-05-02
+  2022-06-19
+  2022-06-12
+  2022-06-02
+  2022-07-10
+  2022-07-05
+  2022-07-24
+
+test:
+  2022-04-30
+  2022-04-09
+  2022-05-26
+  2022-05-05
+  2022-05-12
+  2022-06-01
+  2022-06-14
+  2022-06-04
+  2022-07-07
+  2022-07-26
+  2022-07-04
+  
