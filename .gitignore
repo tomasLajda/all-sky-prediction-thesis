@@ -32,4 +32,4 @@ all-sky*/
 sea-raft/
 allsky-fit-data
 
-docs/
+*.csv
